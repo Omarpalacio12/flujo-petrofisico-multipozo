@@ -1,0 +1,84 @@
+ARCHIVOS DE ENTRADA DEL FLUJO PETROFÍSICO
+
+1. Registros LAS (carpeta las/)
+
+Cada archivo contiene los registros previamente acondicionados de un pozo.
+Identificador WELL de la cabecera LAS y profundidad en pies. Cada pozo debe
+venir remuestreado a un paso vertical uniforme de 0,5 ft.
+Curvas requeridas y unidades esperadas:
+
+DEPTH    Profundidad (ft), obtenida del índice de profundidad del LAS.
+GR       Rayos gamma (API).
+NPHI     Porosidad de neutrón (v/v, fracción).
+RHOB     Densidad volumétrica (g/cm³).
+SP       Potencial espontáneo (mV), con línea base preparada a cero.
+RD       Resistividad profunda (Ω·m). Se admite REST como alias si no existe RD.
+DTC      Tiempo de tránsito sónico compresional (µs/ft).
+CALIPER  Diámetro medido del hueco (in).
+BITSIZE  Diámetro de broca (in).
+
+La lectura conserva como NaN las curvas ausentes en un pozo individual y
+requiere que las curvas estén presentes en el conjunto de pozos. Se requiere
+que las unidades ya estén estandarizadas. El LAS debe declarar FT en la
+curva de profundidad. Las profundidades y topes deben usar la misma referencia.
+Los nombres de pozo se comparan en mayúsculas y sin espacios al comienzo
+ni al final. Evitar profundidades duplicadas o pasos irregulares. El cálculo
+de SSP usa el muestreo uniforme de los LAS preparados.
+
+2. topes_pozos.xlsx
+
+Primera hoja, encabezados exactos:
+
+Well Name    Identificador de pozo igual al de la cabecera WELL.
+Zone Name    Identificador o nombre de la formación.
+Zone Top     Profundidad del tope (ft).
+Zone Bottom  Profundidad de la base (ft).
+
+La formación se asigna cuando DEPTH >= Zone Top y DEPTH < Zone Bottom.
+Usar un intervalo por pozo y formación, sin solapamientos. Dos intervalos
+consecutivos pueden compartir el mismo límite.
+El punto medio entre el tope y la base se utiliza para comparar referencias entre
+pozos. Las muestras fuera de las unidades suministradas pueden quedar sin
+formación asignada y sin algunas propiedades estimadas.
+
+3. proximidad_pozos.xlsx
+
+Primera hoja, encabezados del esquema de proximidad:
+
+IN_FID     Identificador espacial del pozo de origen.
+NEAR_FID   Identificador espacial del pozo vecino.
+NEAR_DIST  Distancia espacial (unidad consistente en la tabla).
+NEAR_RANK  Orden de proximidad; menor valor significa vecino más cercano.
+WELL_NAME  Nombre del pozo de origen, asociado a IN_FID.
+
+La tabla debe incluir una correspondencia coherente IN_FID → WELL_NAME
+para los pozos que puedan actuar como vecinos. La selección regional usa
+NEAR_RANK y la diferencia entre puntos medios de la misma unidad.
+NEAR_DIST puede conservarse como referencia espacial. Se permite una tabla
+sin vecinos aplicables para una formación; en ese caso se intenta la
+estimación vertical con las referencias disponibles.
+
+4. resistividades_pozos.xlsx
+
+Primera hoja, encabezados requeridos:
+
+WELL           Identificador de pozo.
+T_SUP          Temperatura de superficie (°F).
+T_FONDO        Temperatura de fondo (°F).
+STOP_DEPTH_FT  Profundidad de referencia de temperatura de fondo (ft).
+RMF_OHMM       Resistividad de filtrado de lodo (Ω·m).
+TMUD_LAB       Temperatura a la que se midió RMF_OHMM (°F).
+
+Una fila por pozo. Conservar temperaturas y profundidades coherentes para
+la estimación del gradiente. RMF debe ser positiva. La formulación empleada
+para Rw supone filtrado de lodo salino y una SP preparada de acuerdo con
+el método. START_DEPTH_FT y tipo_lodo son campos opcionales informativos.
+
+5. Parámetros editables
+
+Los parámetros se encuentran junto a cada cálculo en el notebook, incluyendo
+referencias GR, densidades, criterios de selección de muestras, tolerancias
+de profundidad, deflexión y ventana SSP, temperatura de referencia, parámetros
+de saturación y constantes de estimación de Swi y permeabilidad.
+
+Los archivos de ejemplo corresponden a ocho pozos ficticios (SINT-01 a SINT-08), con cinco unidades y un paso de 0,5 ft. Los espesores, las curvas y las profundidades varían entre pozos.

@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "Si utilizas este software, cita el proyecto con los datos de este archivo."
+title: "Flujo petrofísico multipozo en Python"
+type: software
+authors:
+  - given-names: "Omar Alejandro"
+    family-names: "Palacio Ojeda"
+license: MIT
