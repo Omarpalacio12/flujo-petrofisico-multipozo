@@ -3,6 +3,8 @@
 **Omar Alejandro Palacio Ojeda**  
 Geólogo de la Universidad Industrial de Santander (UIS)
 
+## Alcance
+
 El proyecto optimiza la evaluación petrofísica de varios pozos al integrar en una sola ejecución la lectura de registros LAS y la estimación del volumen de arcilla, la porosidad, la saturación de agua y la permeabilidad. El flujo aplica una secuencia común de cálculo y reduce el trabajo manual repetido.
 
 Uno de sus aportes es la asignación automática de referencias cuando faltan datos de porosidad o resistividad de la arcilla. El flujo prioriza los datos del mismo pozo y formación, recurre a otros pozos de la misma formación y, cuando hace falta, utiliza referencias de otras formaciones del mismo pozo. Cada valor conserva su procedencia para que se pueda revisar qué referencia sustenta la estimación.
@@ -11,15 +13,9 @@ El volumen de arcilla se estima a partir del registro de rayos gamma. Los regist
 
 El flujo sirve como base para comparar propiedades petrofísicas por formación y profundidad, seleccionar intervalos de interés y orientar una evaluación más detallada del reservorio.
 
-## Guía de uso
+El ejemplo se ejecuta con ocho pozos sintéticos y permite reproducir el flujo con registros previamente acondicionados.
 
-### Preparar y ejecutar el ejemplo
-
-El notebook recibe **registros ya acondicionados**. Los LAS deben tener profundidad en pies, un paso vertical uniforme de **0,5 ft**, la porosidad de neutrón como fracción y una curva de SP con la línea base de arcilla ajustada a cero. La carga verifica el paso y las curvas disponibles, ordena las muestras e identifica profundidades duplicadas. La curva REST se admite como alias de RD cuando falta RD. Los topes se expresan en la misma referencia de profundidad y cada muestra se asigna a una formación entre su tope y su base.
-
-La carpeta `entradas/` incluye los LAS y tres tablas. Los **topes estratigráficos** definen los intervalos de cada formación, la tabla de **proximidad** ordena los pozos vecinos y la de **temperatura y resistividad** aporta las mediciones para estimar la resistividad del agua de formación. El [diccionario de entradas](entradas/entradas.txt) especifica los campos y sus unidades. Para usar datos propios, conserva esos esquemas y actualiza las tablas con los identificadores de los LAS.
-
-Desde la carpeta del proyecto, instala las dependencias con `python -m pip install -r requirements.txt` y ejecuta el notebook de arriba abajo en Jupyter o VS Code. El ejemplo se ejecutó con Python 3.11.6.
+## Flujo petrofísico
 
 ### Cómo se calculan las propiedades
 
@@ -41,7 +37,7 @@ Las figuras del notebook permiten comparar los histogramas de GR entre pozos y f
 
 Los perfiles y diagnósticos se ven en las salidas de Jupyter y se guardan localmente al ejecutar el notebook.
 
-## Referencias
+### Referencias técnicas
 
 - Asquith, G. y Krygowski, D. (2004). *Basic well log analysis* (2.ª ed.). AAPG. Base para la interpretación de GR, porosidad, SSP y resistividades. [DOI](https://doi.org/10.1306/Mth16823).
 - Bateman, R. M. (1985). *Open-hole log analysis and formation evaluation*. International Human Resources Development Corporation.
@@ -53,3 +49,23 @@ Los perfiles y diagnósticos se ven en las salidas de Jupyter y se guardan local
 - Bardon, Ch. y Pied, B. (1969). *Formation water saturation in shaly sands*. SPWLA 10th Annual Logging Symposium. [SPWLA](https://onepetro.org/SPWLAALS/proceedings-abstract/SPWLA-1969/SPWLA-1969/SPWLA-1969-Z/18003).
 - Buckles, R. S. (1965). Correlating and averaging connate water saturation data. *Journal of Canadian Petroleum Technology*, 4(01), 42–52. [DOI](https://doi.org/10.2118/65-01-07).
 - Timur, A. (1968). *An investigation of permeability, porosity, and residual water saturation relationships*. SPWLA 9th Annual Logging Symposium. [SPWLA](https://onepetro.org/SPWLAALS/proceedings-abstract/SPWLA-1968/All-SPWLA-1968/SPWLA-1968-J/17831).
+
+## Entradas
+
+El notebook recibe **registros ya acondicionados**. Los LAS deben tener profundidad en pies, un paso vertical uniforme de **0,5 ft**, la porosidad de neutrón como fracción y una curva de SP con la línea base de arcilla ajustada a cero. La carga verifica el paso y las curvas disponibles, ordena las muestras e identifica profundidades duplicadas. La curva REST se admite como alias de RD cuando falta RD. Los topes se expresan en la misma referencia de profundidad y cada muestra se asigna a una formación entre su tope y su base.
+
+La carpeta `entradas/` incluye los LAS y tres tablas. Los **topes estratigráficos** definen los intervalos de cada formación, la tabla de **proximidad** ordena los pozos vecinos y la de **temperatura y resistividad** aporta las mediciones para estimar la resistividad del agua de formación. El [diccionario de entradas](entradas/entradas.txt) especifica los campos y sus unidades. Para usar datos propios, conserva esos esquemas y actualiza las tablas con los identificadores de los LAS.
+
+## Requerimientos
+
+El ejemplo se ejecutó con Python 3.11.6. Desde la carpeta del proyecto, instala las dependencias del [archivo de requerimientos](requirements.txt).
+
+~~~powershell
+python -m pip install -r requirements.txt
+~~~
+
+Abre [el notebook](flujo_petrofisico.ipynb) en Jupyter o VS Code y ejecuta las celdas en orden.
+
+## Licencia y citación
+
+El proyecto se distribuye bajo la [licencia MIT](LICENSE). Para citar el flujo, usa el botón «Cite this repository» en GitHub o consulta [CITATION.cff](CITATION.cff).
