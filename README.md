@@ -37,7 +37,7 @@ Desde la carpeta del proyecto, instala las dependencias con `python -m pip insta
 
 ### Diagnósticos del flujo
 
-Las figuras del notebook permiten comparar los histogramas de GR entre pozos y formaciones, revisar las distribuciones de porosidad y permeabilidad e inspeccionar los perfiles integrados por profundidad. Los puntos que superan **40 % de porosidad total**, **35 % de porosidad efectiva** (o **40 %** en el panel complementario) o **1.000 mD de permeabilidad** se resaltan en rojo en los gráficos cruzados. Esos cortes son editables y sirven para la revisión visual.
+Las figuras del notebook permiten comparar los histogramas de GR entre pozos y formaciones, revisar las distribuciones de porosidad y permeabilidad e inspeccionar los perfiles integrados por profundidad. Los puntos que superan **40 % de porosidad total**, **35 % de porosidad efectiva** (o **40 %** en el panel complementario) o **1.000 mD de permeabilidad** se resaltan en los gráficos cruzados con la escala rojo–azul de la diferencia entre calibre y diámetro de broca, centrada en cero. Los tonos rojos indican un diámetro mayor que el de broca y los azules, un diámetro menor. En el ejemplo, tres intervalos sintéticos simulan respuestas de registro que superan esos umbrales. Esos cortes son editables y sirven para la revisión visual.
 
 Los perfiles y diagnósticos se ven en las salidas de Jupyter y se guardan localmente al ejecutar el notebook.
 

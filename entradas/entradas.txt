@@ -82,3 +82,5 @@ de profundidad, deflexión y ventana SSP, temperatura de referencia, parámetros
 de saturación y constantes de estimación de Swi y permeabilidad.
 
 Los archivos de ejemplo corresponden a ocho pozos ficticios (SINT-01 a SINT-08), con cinco unidades y un paso de 0,5 ft. Los espesores, las curvas y las profundidades varían entre pozos.
+
+SINT-02, SINT-05 y SINT-07 incluyen intervalos sintéticos de respuesta atípica en calibre, densidad y neutrón para ilustrar los umbrales gráficos. No corresponden a mediciones de campo.
