@@ -15,7 +15,11 @@ El flujo sirve como base para comparar propiedades petrofísicas por formación 
 
 ### Preparar y ejecutar el ejemplo
 
-El notebook recibe **registros ya acondicionados**. Los LAS deben tener profundidad en pies, un paso vertical uniforme de **0,5 ft**, la porosidad de neutrón como fracción y una curva de SP con la línea base de arcilla ajustada a cero. La carga verifica el paso y las curvas disponibles, ordena las muestras e identifica profundidades duplicadas. La curva REST se admite como alias de RD cuando falta RD. Los topes se expresan en la misma referencia de profundidad y cada muestra se asigna a una formación entre su tope y su base.
+El notebook recibe **registros acondicionados** con profundidad en pies y paso vertical uniforme de **0,5 ft**, porosidad de neutrón como fracción y una curva SP con la línea base de arcilla ajustada a cero. La carga verifica el paso y las curvas disponibles, ordena las muestras e identifica profundidades duplicadas. Si el muestreo de profundidad presenta saltos, muestra el pozo y las profundidades contiguas que se deben corregir antes de continuar. La curva REST se admite como alias de RD cuando falta RD. Los topes deben usar la misma referencia de profundidad y cada muestra se asigna a una formación entre su tope y su base.
+
+### Cobertura e interpolación de gaps
+
+La cobertura se calcula como el porcentaje de muestras finitas de cada curva por pozo, antes de interpolar y de aplicar recortes. El notebook lista cada gap con pozo, curva, profundidades inicial y final, número de muestras y espesor estimado. Interpola linealmente solo gaps internos de hasta **5 ft** con valores válidos a ambos lados; no extrapola los extremos. Los gaps mayores o sin anclas permanecen vacíos y quedan señalados para revisión, de modo que no se presentan como datos corregidos. El límite de 5 ft y el paso de 0,5 ft se pueden ajustar según la resolución y el criterio de calidad del registro.
 
 La carpeta `entradas/` incluye los LAS y tres tablas. Los **topes estratigráficos** definen los intervalos de cada formación, la tabla de **proximidad** ordena los pozos vecinos y la de **temperatura y resistividad** aporta las mediciones para estimar la resistividad del agua de formación. El [diccionario de entradas](entradas/entradas.txt) especifica los campos y sus unidades. Para usar datos propios, conserva esos esquemas y actualiza las tablas con los identificadores de los LAS.
 
